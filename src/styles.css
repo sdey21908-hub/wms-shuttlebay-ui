@@ -35,6 +35,36 @@
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e6ebf1;
+  --ink-soft: #a3afbd;
+  --paper: #11161d;
+  --card: #1a222c;
+  --line: #2e3947;
+  --free: #3fb97a;
+  --free-bg: #12301f;
+  --occ: #e5665b;
+  --occ-bg: #3a1a17;
+  --transfer: #7fa6c4;
+  --transfer-bg: #1d2a36;
+  --focus: #6ea0ff;
+  --ink-hover: #2c3949;
+  --nav-text: #c9d2dd;
+  --input-border: #4a586a;
+  --input-bg: #141b23;
+  --surface-2: #202a35;
+  --free-ink: #8de3b4;
+  --occ-ink: #ffb0a8;
+  --warn-bg: #3a2f10;
+  --warn-line: #8a6d1f;
+  --error-ink: #ffb0a8;
+  --transfer-stripe: #243442;
+  --backdrop: rgba(0, 0, 0, 0.7);
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+  --hover-tint: rgba(255, 255, 255, 0.08);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -643,4 +673,27 @@ details > summary {
 }
 .login h1 {
   margin-bottom: 0.25rem;
+}
+
+:root[data-theme="dark"] .topbar,
+:root[data-theme="dark"] .topbar .brand,
+:root[data-theme="dark"] .topbar .nav a,
+:root[data-theme="dark"] .topbar .who strong,
+:root[data-theme="dark"] .topbar .btn-ghost {
+  color: #11161d;
+}
+:root[data-theme="dark"] .topbar .nav a:hover {
+  background: #cfd8e3;
+}
+:root[data-theme="dark"] .topbar .nav a.active {
+  color: #11161d;
+}
+:root[data-theme="dark"] .topbar .btn-ghost {
+  border-color: #11161d;
+}
+:root[data-theme="dark"] .topbar .btn-ghost:hover {
+  background: #cfd8e3;
+}
+:root[data-theme="dark"] .topbar .role-tag {
+  color: #8a5a00;
 }
