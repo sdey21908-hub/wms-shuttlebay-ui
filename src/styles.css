@@ -12,6 +12,25 @@
   --transfer: #35566f;
   --transfer-bg: #dde7ee;
   --focus: #0b5fff;
+  --ink-hover: #2c3949;
+  --nav-text: #c9d2dd;
+  --amber-hover: #e5a21f;
+  --occ-hover: #952a21;
+  --ghost-border: #56657a;
+  --input-border: #9aa4b0;
+  --input-bg: #ffffff;
+  --surface-2: #faf8f2;
+  --free-ink: #0f4a28;
+  --occ-ink: #7d2019;
+  --warn-bg: #fff1cf;
+  --warn-line: #e0b64a;
+  --error-ink: #6f1d16;
+  --toast-success: #17603a;
+  --toast-error: #8f2a21;
+  --transfer-stripe: #f3f7fa;
+  --backdrop: rgba(20, 28, 38, 0.6);
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  --hover-tint: rgba(0, 0, 0, 0.08);
   --radius: 10px;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
 }
@@ -85,7 +104,7 @@ h2 {
   overflow-x: auto;
 }
 .nav a {
-  color: #c9d2dd;
+  color: var(--nav-text);
   text-decoration: none;
   padding: 0.45rem 0.8rem;
   border-radius: 8px;
@@ -95,7 +114,7 @@ h2 {
   align-items: center;
 }
 .nav a:hover {
-  background: #2c3949;
+  background: var(--ink-hover);
   color: #fff;
 }
 .nav a.active {
@@ -171,7 +190,7 @@ h2 {
   cursor: pointer;
 }
 .btn:hover:not(:disabled) {
-  background: #2c3949;
+  background: var(--ink-hover);
 }
 .btn:disabled {
   opacity: 0.55;
@@ -183,18 +202,18 @@ h2 {
   color: var(--ink);
 }
 .btn-primary:hover:not(:disabled) {
-  background: #e5a21f;
+  background: var(--amber-hover);
 }
 .btn-danger {
   background: var(--occ);
   border-color: var(--occ);
 }
 .btn-danger:hover:not(:disabled) {
-  background: #952a21;
+  background: var(--occ-hover);
 }
 .btn-ghost {
   background: transparent;
-  border-color: #56657a;
+  border-color: var(--ghost-border);
   color: inherit;
   min-height: 40px;
 }
@@ -220,7 +239,7 @@ h2 {
   border-radius: 8px;
 }
 .icon-btn:hover {
-  background: rgba(0, 0, 0, 0.08);
+  background: var(--hover-tint);
 }
 label {
   display: grid;
@@ -233,9 +252,9 @@ select {
   font: inherit;
   min-height: 44px;
   padding: 0.4rem 0.6rem;
-  border: 2px solid #9aa4b0;
+  border: 2px solid var(--input-border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--input-bg);
   color: var(--ink);
   width: 100%;
 }
@@ -286,13 +305,13 @@ select[aria-invalid="true"] {
   margin-bottom: 1rem;
 }
 .banner-warn {
-  background: #fff1cf;
-  border: 1px solid #e0b64a;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
 }
 .banner-error {
   background: var(--occ-bg);
   border: 1px solid var(--occ);
-  color: #6f1d16;
+  color: var(--error-ink);
 }
 .toasts {
   position: fixed;
@@ -314,13 +333,13 @@ select[aria-invalid="true"] {
   padding: 0.6rem 0.4rem 0.6rem 0.9rem;
   border-radius: 8px;
   color: #fff;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow);
 }
 .toast-success {
-  background: #17603a;
+  background: var(--toast-success);
 }
 .toast-error {
-  background: #8f2a21;
+  background: var(--toast-error);
 }
 
 /* ---------- modal ---------- */
@@ -333,7 +352,7 @@ select[aria-invalid="true"] {
   color: var(--ink);
 }
 .modal::backdrop {
-  background: rgba(20, 28, 38, 0.6);
+  background: var(--backdrop);
 }
 .modal-body {
   padding: 1rem 1.1rem 1.1rem;
@@ -369,7 +388,7 @@ select[aria-invalid="true"] {
   padding: 0.25rem 0.6rem;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: #faf8f2;
+  background: var(--surface-2);
 }
 .grid {
   display: grid;
@@ -413,16 +432,16 @@ select[aria-invalid="true"] {
 .cell-free {
   background: var(--free-bg);
   border-color: var(--free);
-  color: #0f4a28;
+  color: var(--free-ink);
   border-style: dashed;
 }
 .cell-occupied {
   background: var(--occ);
-  border-color: #7d2019;
+  border-color: var(--occ-ink);
   color: #fff;
 }
 .cell-transfer {
-  background: repeating-linear-gradient(45deg, var(--transfer-bg) 0 8px, #f3f7fa 8px 16px);
+  background: repeating-linear-gradient(45deg, var(--transfer-bg) 0 8px, var(--transfer-stripe) 8px 16px);
   border-color: var(--transfer);
   color: var(--transfer);
   border-style: double;
@@ -490,12 +509,12 @@ dl.details dd {
 }
 .badge-free {
   background: var(--free-bg);
-  color: #0f4a28;
+  color: var(--free-ink);
   border-color: var(--free);
 }
 .badge-occupied {
   background: var(--occ-bg);
-  color: #7d2019;
+  color: var(--occ-ink);
   border-color: var(--occ);
 }
 .badge-transfer {
@@ -600,7 +619,7 @@ details > summary {
   height: 22px;
   border-radius: 999px;
   border: 2px solid var(--ink);
-  background: #fff;
+  background: var(--input-bg);
   overflow: hidden;
 }
 .meter > span {
