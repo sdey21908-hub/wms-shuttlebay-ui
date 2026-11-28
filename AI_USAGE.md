@@ -1,19 +1,22 @@
-# AI usage
+# AI Usage
 
-**Tool:** Claude (Anthropic chat assistant). I used it for planning, generating and editing the API and UI code, tests, docs, and deployment guidance.
+**Tools used:** Claude (Anthropic) as an implementation and editing assistant alongside my own design, verification, and deployment work.
 
-**Tasks it supported:** Django models, permissions and validation; React pages; Playwright tests; Render deployment steps; and, late in the work, the visual redesign (CSS variables, dark theme, map tile styling, headers, quantity badge, mobile bottom sheet).
+## Division of work
+- **What I drove:** Interpreting the brief, defining the API contract and role boundaries, directing the UI layout and visual redesign (dark theme, map tile states, quantity badges, mobile bottom sheet), reviewing all generated code, debugging edge cases, and deploying/verifying the hosted stack on Render and Neon Postgres.
+- **Where AI assisted:** Generating initial Django and React boilerplate, drafting unit and Playwright test scaffolding, iterating on CSS/component edits from my feedback, and drafting documentation.
 
-**How I checked the output**
-- Ran the 28 API tests and the 11 Playwright tests locally after each UI change.
-- Checked the hosted site manually in a browser.
-- Ran changes on a separate branch with a `stable-v1` tag as a rollback point.
+## How I checked the output
+- Ran the **11 Playwright E2E tests** locally after each UI change, and the **28 Django API tests** (`python manage.py test`) after backend changes and before submitting.
+- Developed visual/layout changes on a separate branch with a `stable-v1` tag as a rollback point.
+- Verified the live hosted deployment manually in a browser across roles. The Playwright suite itself was run locally only.
 
-**Corrections and verification steps**
-- Claude's README said Python 3.13; my machine runs 3.14, so I corrected it.
-- DESIGN.md mentioned a dashboard activity feed that is not built; I removed that claim.
-- The details panel switched layout at 900 px while the page layout used 820 px; I aligned them.
-- The hosted shuttle "Last updated" did not change after deploying: I confirmed in the Django shell that the timestamp only changes on `.save()`, and documented this.
-- A test run failed with connection refused because the UI server was not running; this was a setup problem, not a code bug.
+## Concrete corrections I caught and fixed
+- **Runtime version:** The initial README listed Python 3.13; my environment runs 3.14, so I corrected it.
+- **Doc-to-code accuracy:** `DESIGN.md` referenced a dashboard activity feed that was not built; I removed that claim so the docs strictly match the implementation.
+- **Responsive breakpoint mismatch:** The details panel switched layout at `900 px` while the main page used `820 px`; I aligned both breakpoints.
+- **Shuttle timestamp behavior:** Noticed the hosted shuttle "Last updated" timestamp did not change after redeploying; confirmed in the Django shell that `updated_at` only refreshes on `.save()` and documented the `--touch-shuttle` behavior.
 
-**Remaining uncertainty:** the concurrency handling is tested by simulating a race, not by a multi-process load test; the full Playwright suite was not run against the hosted deployment.
+## Remaining limitations
+- Concurrency safety relies on PostgreSQL partial unique constraints, conditional updates, and a simulated race test; no multi-process load test was run against the hosted instance.
+- The hosted API runs on Render's free tier, so cold starts after inactivity can take 30–50 seconds.
