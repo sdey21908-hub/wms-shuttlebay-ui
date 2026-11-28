@@ -130,6 +130,18 @@ export default function MapPage() {
               <span className="chip" data-testid="count-free">Free: {data.summary.free}</span>
               <span className="chip">Capacity: {data.summary.capacity}</span>
             </div>
+            <div className="grid-frame">
+              <span className="grid-corner" aria-hidden="true" />
+              <div className="grid-cols" aria-hidden="true">
+                {["A", "B", "C", "D", "E"].map((l) => (
+                  <span key={l}>{l}</span>
+                ))}
+              </div>
+              <div className="grid-rows" aria-hidden="true">
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <span key={n}>{n}</span>
+                ))}
+              </div>
             <div className="grid" role="group" aria-label="Locations A1 to E5">
               {cells.map((c) => (
                 <button
@@ -153,6 +165,7 @@ export default function MapPage() {
                   {c.pallet && <span className="cell-pallet">{c.pallet.pallet_number}</span>}
                 </button>
               ))}
+            </div>
             </div>
             <ul className="legend" aria-label="Legend">
               <li><span className="swatch cell-free" aria-hidden="true" /> Free storage</li>
