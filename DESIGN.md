@@ -14,7 +14,7 @@ Two repos: UI (this one) and API. Apps in the API: `accounts` (custom `User` wit
 
 Data model:
 - `Location(code, column, row, is_transfer_point)`: 25 rows.
-- `Pallet(pallet_number, barcode, product_name, quantity, location→Location, is_active, loaded_at/by, unloaded_at/by)`. **Unloaded pallets are kept** (`is_active=false`) so the dashboard activity feed and audits stay traceable; "leaves stock" means inactive.
+- `Pallet(pallet_number, barcode, product_name, quantity, location→Location, is_active, loaded_at/by, unloaded_at/by)`. **Unloaded pallets are kept** (`is_active=false`) so history and audits stay traceable; "leaves stock" means inactive.
 - `Shuttle(identifier, status, battery_percent)`: one row, read-only in the app.
 - `OccupancySnapshot(date, occupied, free)`: one row per UTC day.
 
@@ -58,11 +58,11 @@ Sample data: `seed_demo` writes fixed values (5, 7, 8, 11, 10, 8 occupied) for t
 
 ## Accessibility and responsiveness
 
-State is never colour-only: every cell shows FREE / OCCUPIED / TRANSFER text, free cells have dashed borders, A1 has a hatched double border, chart bars are solid vs hatched and labelled with numbers, and a "view as table" fallback is provided. Dialogs use the native `<dialog>` (focus trap, Esc). Layout is a single column under ~820 px; grid cells stay ≥ 44 px at 375 px width (tested).
+State is never colour-only: every cell shows FREE / OCCUPIED / TRANSFER text, free cells have dashed borders, A1 has a hatched double border, chart bars are solid vs hatched and labelled with numbers, and a "view as table" fallback is provided. Dialogs use the native `<dialog>` (focus trap, Esc). Layout is a single column under ~820 px, where the pallet details become a bottom sheet; grid cells stay ≥ 44 px at 375 px width (tested).
 
 ## Trade-offs and deferred work
 
-- No audit table of every operation beyond pallet rows (a deleted-and-reloaded pallet in the same cell is two rows, which is enough for the activity feed).
+- No audit table of every operation beyond pallet rows (a deleted-and-reloaded pallet in the same cell is two rows).
 - Dashboard pallet table is not paginated (max 24 rows); unloaded-pallet history is only exposed via API.
 - No token expiry, no 2FA, no password-change screen for non-admins (admins reset passwords).
 - Seed passwords are updated on every `seed_demo` run by design (so evaluator credentials always work).
