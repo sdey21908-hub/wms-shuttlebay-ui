@@ -163,6 +163,11 @@ export default function MapPage() {
                   <span className="cell-code">{c.code}</span>
                   <span className="cell-state">{STATE_TEXT[c.status]}</span>
                   {c.pallet && <span className="cell-pallet">{c.pallet.pallet_number}</span>}
+                  {c.pallet && (
+                    <span className="cell-qty" aria-hidden="true" title={`Quantity ${c.pallet.quantity}`}>
+                      ×{c.pallet.quantity}
+                    </span>
+                  )}
                 </button>
               ))}
             </div>

@@ -768,3 +768,24 @@ details > summary {
   font-size: 0.8rem;
   color: var(--ink-soft);
 }
+
+.cell {
+  position: relative;
+}
+.cell-qty {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: clamp(0.5rem, 1.6vw, 0.62rem);
+  line-height: 1.5;
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
