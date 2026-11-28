@@ -2,9 +2,9 @@
 
 React + TypeScript (Vite) front end for a 5×5 pallet warehouse, backed by a Django REST Framework API.
 
-- **UI repo (this):** `<UI_REPO_URL>`
-- **API repo:** `<API_REPO_URL>` (setup in its `README.md`)
-- **Hosted UI:** `<HOSTED_UI_URL>` · **Hosted API:** `<HOSTED_API_URL>` · **Login page:** `<HOSTED_UI_URL>/login`
+- **UI repo (this):** `https://github.com/sdey21908-hub/wms-shuttlebay-ui`
+- **API repo:** `https://github.com/sdey21908-hub/wms-shuttlebay-api` (setup in its `README.md`)
+- **Hosted UI:** `https://wms-shuttlebay-ui.onrender.com` · **Hosted API:** `https://wms-shuttlebay-api.onrender.com` · **Login page:** `https://wms-shuttlebay-ui.onrender.com/login`
 - Docs: [DESIGN.md](DESIGN.md) · [AI_USAGE.md](AI_USAGE.md)
 
 Demo usernames: `demo_admin`, `demo_auditor`, `demo_technician` (passwords are supplied in the submission form only).
@@ -16,7 +16,7 @@ Demo usernames: `demo_admin`, `demo_auditor`, `demo_technician` (passwords are s
 | Admin | everything, plus user administration |
 
 ## Runtimes
-Node.js 20+ (developed on 22), Python 3.12+ for the API (developed on 3.13).
+Node.js 20+ (developed on 22), Python 3.14 for the API (developed and tested on 3.14).
 
 ## Run both locally
 
@@ -56,7 +56,7 @@ npm test                            # list + full JSON report
 
 11 Playwright tests (Chromium, serial, they share one database and delete the pallets they create): technician load→see→unload with API cross-checks; client and server validation errors; backend rejection of A1 / occupied / empty-cell operations; auditor and technician restrictions in UI **and** API; anonymous redirect and bad login; dashboard vs map counts and the 7-day table; shuttle values vs API; cross-session update within 5 s; 375 px layout; admin creating a user, that user logging in, and removal cutting the live session.
 
-**Recorded result (local, fresh SQLite, Chromium): 11 passed, 0 failed, 0 skipped, run twice consecutively.** The API has its own 28 tests (`python manage.py test`, all passing). Not yet run against the hosted deployment: `<update after deploying>`.
+**Recorded result (local, fresh SQLite, Chromium): 11 passed, 0 failed, 0 skipped, run twice consecutively.** The API has its own 28 tests (`python manage.py test`, all passing). The automated suite was run locally only; the hosted deployment was checked manually in a browser.
 
 ## Known limitations
 - Hosted free tiers may cold-start (first request can be slow); see DESIGN.md for the history-chart definition (UTC end-of-day, today live) and for auth/validation trade-offs.
