@@ -40,6 +40,7 @@ API_BASE_URL=http://127.0.0.1:8000 npm start   # http://127.0.0.1:3000
 ## Tests
 Start the API and UI first (there is no `webServer` in the config), then:
 ```bash
+export EVAL_ADMIN_PASSWORD=... EVAL_AUDITOR_PASSWORD=... EVAL_TECHNICIAN_PASSWORD=...
 npx playwright install chromium
 npm test
 ```
