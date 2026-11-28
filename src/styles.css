@@ -789,3 +789,43 @@ details > summary {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+@media (min-width: 901px) {
+  .details-panel {
+    position: sticky;
+    top: 12px;
+    align-self: start;
+    border-top: 4px solid var(--amber);
+  }
+}
+@media (max-width: 900px) {
+  .details-panel:not(.has-selection) {
+    display: none;
+  }
+  .details-panel.has-selection {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    max-height: 55vh;
+    overflow-y: auto;
+    margin: 0;
+    border-radius: 16px 16px 0 0;
+    border-bottom: 0;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.3);
+    animation: sheet-up 180ms ease-out;
+  }
+  .map-layout {
+    padding-bottom: 12px;
+  }
+}
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .details-panel.has-selection {
+    animation: none;
+  }
+}

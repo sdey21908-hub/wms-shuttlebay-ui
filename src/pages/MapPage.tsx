@@ -179,7 +179,7 @@ export default function MapPage() {
             </ul>
           </section>
 
-          <aside className="card" aria-label="Location details" aria-live="polite" data-testid="details-panel">
+          <aside className={`card details-panel${cell ? " has-selection" : ""}`} aria-label="Location details" aria-live="polite" data-testid="details-panel">
             {!cell && <p className="muted" style={{ margin: 0 }}>Select a location to see its status and pallet details.</p>}
             {cell && (
               <>
